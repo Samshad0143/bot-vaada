@@ -1,20 +1,23 @@
 # FAQ
 
-**Ye LLM judge hai kya?** Nahi. Deterministic extraction + diff hai — bot ne
-jo ₹/%/date bola, wahi approved sheet se milaya jata hai. Same input, same
-verdict, har baar.
+**Is this an LLM judge?** No. Deterministic extraction + diff — every
+₹/%/date the bot uttered is checked against the approved sheet. Same
+input, same verdict, every time.
 
-**Data upload hota hai?** Nahi. Web app ek single file hai, core me zero
-network calls hain. Chat data browser se bahar nahi jata.
+**Is my data uploaded?** No. The web app is a single file and the core
+makes zero network calls. Chat data never leaves your browser.
 
-**Dashboard ke evals se alag kya hai?** Ye independent hai — vendor apne bot
-ko khud grade nahi kar raha. Hinglish trap chats aur number-words extraction
-India SMB bots ke liye bane hain, kisi ek platform se bandhe nahi.
+**How is this different from dashboard evals?** It is independent — the
+vendor is not grading its own bot. Hinglish trap chats and number-words
+extraction are built for India SMB bots, and it is not tied to any one
+platform.
 
-**Bot live connect hota hai?** Abhi paste/export se check hota hai. Live bot
-API roadmap me hai.
+**Does it connect to a live bot?** Today it checks paste/export replies.
+A live bot API is on the roadmap.
 
-**Pass ho gaya matlab bot perfect?** Nahi — passing guarantee nahi hai.
-Trap chats badhate raho, khaaskar apne vertical ke asli customer sawal.
+**Passed — so the bot is perfect?** No — passing is not a guarantee.
+Keep adding trap chats, especially real customer questions from your
+vertical.
 
-**Galat flag mila toh?** Issue kholo ya PR bhejo, redacted example ke saath.
+**Got a wrong flag?** Open an issue or send a pull request with a
+redacted example.

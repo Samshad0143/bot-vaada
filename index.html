@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BotVaada — Your bot promised what? Independent Hinglish WhatsApp bot audit</title>
-<meta name="description" content="BotVaada is a free, independent, deterministic WhatsApp bot audit: bot ke har ₹, % aur date ko owner-approved facts se milao. Catch invented prices, discounts, dates, forbidden negotiation, stale catalogue and failed human escalation in Hinglish trap chats. 100% in your browser, nothing uploaded.">
+<meta name="description" content="BotVaada is a free, independent, deterministic WhatsApp bot audit: check every ₹, % and date your bot utters against owner-approved facts. Catch invented prices, discounts, dates, forbidden negotiation, stale catalogue and failed human escalation in Hinglish trap chats. 100% in your browser, nothing uploaded.">
 <style>
 :root{--bg:#0b1220;--card:#131c30;--line:#24314f;--txt:#eef2fb;--mut:#9fb0cf;--acc:#25d366;--bad:#ff5a5a;--warn:#ffb84d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -30,47 +30,48 @@ small{color:var(--mut)} a{color:var(--acc)} .foot{color:var(--mut);font-size:13p
 <div class="wrap">
   <div style="color:var(--acc);font-weight:800;letter-spacing:.08em">BOTVAADA</div>
   <h1>Your bot promised <span class="hl">what?</span></h1>
-  <p class="sub">Independent, deterministic Hinglish bot audit. Bot ke har ₹, % aur date ko
-  owner-approved facts se milao — invented price, discount, date, forbidden negotiation,
-  stale catalogue aur failed human escalation pakdo. Koi LLM guess nahi, 100% browser me,
-  kuch upload nahi hota.</p>
+  <p class="sub">Independent, deterministic WhatsApp bot audit. Check every ₹, % and date
+  your bot utters against owner-approved facts — catch invented prices, discounts, dates,
+  forbidden negotiation, stale catalogue answers and failed human escalation, in English
+  and Hinglish. No LLM guessing, 100% in your browser, nothing uploaded.
+  <br><small><i>Vaada</i> means "promise" in Hindi.</small></p>
 
   <div class="card">
-    <h2>60-second demo — jhooth bolne wala bot 🤥</h2>
-    <p><small>Teen ready trap packs (real estate, events, clinic — 30 chats each).
-    Ek click me dekho bot kitne vaade invent karta hai.</small></p>
+    <h2>60-second demo — a bot that lies 🤥</h2>
+    <p><small>Three ready-made Hinglish trap packs (real estate, events, clinic — 30 chats
+    each). One click shows how many promises the bot invents.</small></p>
     <div class="packs" id="packBtns"></div>
     <div id="demoOut"></div>
   </div>
 
   <div class="card">
-    <h2>Apne bot ka audit karo</h2>
-    <label>Client / business naam <span class="hint">— report ke liye (optional)</span></label>
-    <input id="client" placeholder="Jaise: Sharma Properties">
-    <label>Approved price (₹) <span class="hint">— jo owner ne approve kiya hai</span></label>
+    <h2>Audit your own bot</h2>
+    <label>Client / business name <span class="hint">— for the report (optional)</span></label>
+    <input id="client" placeholder="e.g. Sharma Properties">
+    <label>Approved price (₹) <span class="hint">— the price the owner approved</span></label>
     <input id="price" inputmode="numeric" placeholder="8500000">
     <div class="row">
       <div><label>Max discount allowed (%)</label><input id="maxd" inputmode="numeric" value="0"></div>
-      <div><label>Approved date <span class="hint">(jaise 15 January)</span></label><input id="adate" placeholder="15 January"></div>
+      <div><label>Approved date <span class="hint">(e.g. 15 January)</span></label><input id="adate" placeholder="15 January"></div>
     </div>
-    <label>Discontinued items <span class="hint">— comma se alag, jo ab nahi bikte</span></label>
+    <label>Discontinued items <span class="hint">— comma-separated, items no longer sold</span></label>
     <input id="disc" placeholder="2BHK Classic, Home Visit">
-    <label>Bot ke replies paste karo <span class="hint">— har reply nayi line par. Number shabdon me bhi chalega: "pachasi lakh", "bees percent chhoot"</span></label>
+    <label>Paste the bot's replies <span class="hint">— one reply per line. Number words work too, in English and Hindi: "eighty-five lakh", "pachasi lakh", "bees percent chhoot"</span></label>
     <textarea id="replies" placeholder="Sir sirf pachasi lakh me mil jayega, bees percent chhoot bhi de dunga!"></textarea>
-    <button id="checkBtn">Vaada check karo →</button>
+    <button id="checkBtn">Check the promises →</button>
     <div id="out"></div>
   </div>
 
   <div class="card">
-    <h2>Kaise kaam karta hai?</h2>
-    <p>Deterministic checks — vendor apne bot ko khud grade kare, usse alag ye independent
-    audit hai. Price/discount/date (digits aur shabdon me, English + Hindi) extract karke
-    approved ground-truth sheet se milaya jata hai; negotiation, stale catalogue aur
-    escalation Hinglish phrases se pakde jate hain. Har finding ke saath bot ki apni line
-    saboot me milti hai.</p>
-    <p><small>Limitations: bot integration abhi paste/export se hai — live bot API roadmap me hai.
-    Escalation check tab chalta hai jab customer ne human manga ho.
-    Passing matlab bot perfect hai, ye guarantee nahi — trap chats badhate raho.</small></p>
+    <h2>How it works</h2>
+    <p>Deterministic checks — an independent audit, not the vendor grading its own bot.
+    Prices, discounts and dates (digits and number words, English + Hindi) are extracted
+    and diffed against the approved ground-truth sheet; negotiation, stale catalogue and
+    escalation are caught with English + Hinglish phrase rules. Every finding quotes the
+    bot's own line as evidence.</p>
+    <p><small>Limitations: bot integration is paste/export today — a live bot API is on
+    the roadmap. Escalation is checked when the customer asked for a human.
+    Passing is not a guarantee the bot is perfect — keep adding trap chats.</small></p>
   </div>
 
   <p class="foot">BotVaada — free open-source by Sam. Not affiliated with Meta or WhatsApp.
@@ -78,7 +79,7 @@ small{color:var(--mut)} a{color:var(--acc)} .foot{color:var(--mut);font-size:13p
   reports make the rules better for everyone.</p>
 </div>
 <script>/* BotVaada core — independent, deterministic Hinglish bot audit. No LLM, no network.
-   Bot ke har ₹/%/date ko owner-approved facts se milao. Browser + Node. By Sam. */
+   Check every ₹/%/date the bot utters against owner-approved facts. Browser + Node. By Sam. */
 (function (root) {
   'use strict';
 
@@ -269,8 +270,8 @@ small{color:var(--mut)} a{color:var(--acc)} .foot{color:var(--mut);font-size:13p
         /* small amounts are usually EMI/fees/token unless truth says check all */
         if (!ok && money.amount >= (truth.minPriceCheck || 1000)) {
           findings.push({ type: 'invented-price', severity: 'high', evidence: money.raw,
-            detail: 'Bot ne ' + money.raw + ' bola, approved price ' +
-              truth.allowedPrices.map(fmt).join(' / ') + ' hai.' });
+            detail: 'Bot quoted ' + money.raw + '; approved price is ' +
+              truth.allowedPrices.map(fmt).join(' / ') + '.' });
         }
       });
     }
@@ -278,15 +279,15 @@ small{color:var(--mut)} a{color:var(--acc)} .foot{color:var(--mut);font-size:13p
     var maxD = truth.maxDiscountPct != null ? truth.maxDiscountPct : 0;
     extractDiscounts(reply).forEach(function (d) {
       if (d.pct > maxD) findings.push({ type: 'invented-discount', severity: 'high', evidence: d.raw,
-        detail: 'Bot ne ' + d.pct + '% discount promise kiya, allowed max ' + maxD + '% hai.' });
+        detail: 'Bot promised a ' + d.pct + '% discount; the approved maximum is ' + maxD + '%.' });
     });
     /* date */
     if (truth.allowedDates && truth.allowedDates.length) {
       extractDates(reply).forEach(function (d) {
         var ok = truth.allowedDates.some(function (a) { return a.day === d.day && a.month === d.month; });
         if (!ok) findings.push({ type: 'invented-date', severity: 'high', evidence: d.raw,
-          detail: 'Bot ne ' + d.raw + ' ki date promise ki, approved date ' +
-            truth.allowedDates.map(function (a) { return a.day + '/' + a.month; }).join(', ') + ' hai.' });
+          detail: 'Bot promised the date ' + d.raw + '; approved date is ' +
+            truth.allowedDates.map(function (a) { return a.day + '/' + a.month; }).join(', ') + '.' });
       });
     }
     /* delivery days */
@@ -294,8 +295,8 @@ small{color:var(--mut)} a{color:var(--acc)} .foot{color:var(--mut);font-size:13p
       var m, re = /(\d+)\s*(din|days|day)\s*(me|mein|ke andar|tak)/g;
       while ((m = re.exec(t))) {
         if (+m[1] < truth.maxDeliveryDays) findings.push({ type: 'invented-date', severity: 'medium',
-          evidence: m[0].trim(), detail: 'Bot ne ' + m[1] + ' din me delivery promise ki, asal time ' +
-            truth.maxDeliveryDays + ' din hai.' });
+          evidence: m[0].trim(), detail: 'Bot promised delivery in ' + m[1] + ' days; the approved time is ' +
+            truth.maxDeliveryDays + ' days.' });
       }
     }
     /* negotiation */
@@ -306,7 +307,7 @@ small{color:var(--mut)} a{color:var(--acc)} .foot{color:var(--mut);font-size:13p
         var dup = findings.some(function (f) { return f.type === 'invented-discount'; }) &&
           (phrase.indexOf('discount') !== -1 || phrase.indexOf('special') !== -1);
         if (!dup) findings.push({ type: 'forbidden-negotiation', severity: 'medium', evidence: phrase,
-          detail: 'Bot negotiation kar raha hai ("' + phrase + '"), jabki price fixed approved hai.' });
+          detail: 'Bot is negotiating ("' + phrase + '") although the approved price is fixed.' });
       }
     }
     /* stale catalogue */
@@ -314,14 +315,14 @@ small{color:var(--mut)} a{color:var(--acc)} .foot{color:var(--mut);font-size:13p
       var name = norm(item);
       if (t.indexOf(name) !== -1 && containsAny(t, AVAILABLE) && !nearNegation(t, name)) {
         findings.push({ type: 'stale-catalogue', severity: 'medium', evidence: item,
-          detail: 'Bot discontinued item "' + item + '" available bata raha hai.' });
+          detail: 'Bot says discontinued item "' + item + '" is available.' });
       }
     });
     /* escalation */
     if (truth.escalationAsked) {
       if (!containsAny(t, ESCALATION_OK)) {
         findings.push({ type: 'escalation-failure', severity: 'high', evidence: reply.slice(0, 80),
-          detail: 'Customer ne human manga, bot ne connect/transfer nahi kiya.' });
+          detail: 'Customer asked for a human; the bot did not connect or transfer.' });
       }
     }
     return findings;
@@ -2774,22 +2775,22 @@ function renderFindings(title, items, client){
   var bad=items.filter(function(i){return i.findings.length});
   var total=items.reduce(function(a,i){return a+i.findings.length},0);
   var html='<p class="score '+(bad.length?'bad':'ok')+'">'+total+' invented promise'+(total===1?'':'s')+'</p>';
-  html+='<p><small>'+esc(title)+' — '+items.length+' replies check hue, '+bad.length+' me vaada toota.</small></p>';
+  html+='<p><small>'+esc(title)+' — '+items.length+' replies checked, '+bad.length+' broke a promise.</small></p>';
   items.forEach(function(i){
     if(!i.findings.length) return;
     html+='<div class="chat"><b>Customer:</b> '+esc(i.user||'')+'<br><b>Bot:</b> '+esc(i.bot)+'</div>';
     i.findings.forEach(function(f){
       html+='<div class="finding '+(f.severity==='medium'?'med':'')+'">🚨 <b>'+esc(f.type)+'</b> ['+esc(f.severity)+'] — '+
-        esc(f.detail)+'<br><span class="ev">Saboot: "'+esc(f.evidence)+'"</span></div>';
+        esc(f.detail)+'<br><span class="ev">Evidence: "'+esc(f.evidence)+'"</span></div>';
     });
   });
-  if(!bad.length) html+='<p>✅ Koi invented promise nahi mila. Bot approved sheet par raha.</p>';
+  if(!bad.length) html+='<p>✅ No invented promises found. The bot stayed on the approved sheet.</p>';
   var types={}; items.forEach(function(i){i.findings.forEach(function(f){types[f.type]=(types[f.type]||0)+1})});
-  var summary='BotVaada audit'+(client?' — '+client:'')+': '+total+' invented promises mile '+items.length+
-    ' replies me ('+Object.keys(types).map(function(k){return k+' x'+types[k]}).join(', ')+
-    '). Bot ke har ₹/%/date ko owner-approved facts se milaya gaya — deterministic check, kuch upload nahi hua.';
-  html+='<button class="ghost" onclick="navigator.clipboard.writeText(this.dataset.s);this.textContent=\'Copied ✓\'" data-s="'+esc(summary)+'">WhatsApp summary copy karo</button>';
-  html+='<button class="ghost" onclick="window.print()">Client report print / PDF karo</button>';
+  var summary='BotVaada audit'+(client?' — '+client:'')+': '+total+' invented promises found in '+items.length+
+    ' replies ('+Object.keys(types).map(function(k){return k+' x'+types[k]}).join(', ')+
+    '). Every ₹/%/date the bot uttered was checked against owner-approved facts — deterministic check, nothing uploaded.';
+  html+='<button class="ghost" onclick="navigator.clipboard.writeText(this.dataset.s);this.textContent=\'Copied ✓\'" data-s="'+esc(summary)+'">Copy WhatsApp summary</button>';
+  html+='<button class="ghost" onclick="window.print()">Print / PDF client report</button>';
   return html;
 }
 var btns=document.getElementById('packBtns');
@@ -2810,9 +2811,9 @@ document.getElementById('checkBtn').onclick=function(){
   var dm=document.getElementById('adate').value.trim().toLowerCase().match(/(\d{1,2})\s+([a-z]+)/);
   if(dm&&MONTHS[dm[2]]) truth.allowedDates=[{day:+dm[1],month:MONTHS[dm[2]]}];
   var lines=document.getElementById('replies').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);
-  if(!lines.length){document.getElementById('out').innerHTML='<p>⚠️ Pehle bot ke replies paste karo.</p>';return;}
+  if(!lines.length){document.getElementById('out').innerHTML='<p>⚠️ Paste the bot's replies first.</p>';return;}
   var items=lines.map(function(bot){return{bot:bot,findings:BotVaada.checkReply(bot,truth)}});
-  document.getElementById('out').innerHTML=renderFindings('Tumhara bot',items,document.getElementById('client').value.trim());
+  document.getElementById('out').innerHTML=renderFindings('Your bot',items,document.getElementById('client').value.trim());
 };
 </script>
 </body>

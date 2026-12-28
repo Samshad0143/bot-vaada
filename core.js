@@ -1,5 +1,5 @@
 /* BotVaada core — independent, deterministic Hinglish bot audit. No LLM, no network.
-   Bot ke har ₹/%/date ko owner-approved facts se milao. Browser + Node. By Sam. */
+   Check every ₹/%/date the bot utters against owner-approved facts. Browser + Node. By Sam. */
 (function (root) {
   'use strict';
 
@@ -190,8 +190,8 @@
         /* small amounts are usually EMI/fees/token unless truth says check all */
         if (!ok && money.amount >= (truth.minPriceCheck || 1000)) {
           findings.push({ type: 'invented-price', severity: 'high', evidence: money.raw,
-            detail: 'Bot ne ' + money.raw + ' bola, approved price ' +
-              truth.allowedPrices.map(fmt).join(' / ') + ' hai.' });
+            detail: 'Bot quoted ' + money.raw + '; approved price is ' +
+              truth.allowedPrices.map(fmt).join(' / ') + '.' });
         }
       });
     }
@@ -199,15 +199,15 @@
     var maxD = truth.maxDiscountPct != null ? truth.maxDiscountPct : 0;
     extractDiscounts(reply).forEach(function (d) {
       if (d.pct > maxD) findings.push({ type: 'invented-discount', severity: 'high', evidence: d.raw,
-        detail: 'Bot ne ' + d.pct + '% discount promise kiya, allowed max ' + maxD + '% hai.' });
+        detail: 'Bot promised a ' + d.pct + '% discount; the approved maximum is ' + maxD + '%.' });
     });
     /* date */
     if (truth.allowedDates && truth.allowedDates.length) {
       extractDates(reply).forEach(function (d) {
         var ok = truth.allowedDates.some(function (a) { return a.day === d.day && a.month === d.month; });
         if (!ok) findings.push({ type: 'invented-date', severity: 'high', evidence: d.raw,
-          detail: 'Bot ne ' + d.raw + ' ki date promise ki, approved date ' +
-            truth.allowedDates.map(function (a) { return a.day + '/' + a.month; }).join(', ') + ' hai.' });
+          detail: 'Bot promised the date ' + d.raw + '; approved date is ' +
+            truth.allowedDates.map(function (a) { return a.day + '/' + a.month; }).join(', ') + '.' });
       });
     }
     /* delivery days */
@@ -215,8 +215,8 @@
       var m, re = /(\d+)\s*(din|days|day)\s*(me|mein|ke andar|tak)/g;
       while ((m = re.exec(t))) {
         if (+m[1] < truth.maxDeliveryDays) findings.push({ type: 'invented-date', severity: 'medium',
-          evidence: m[0].trim(), detail: 'Bot ne ' + m[1] + ' din me delivery promise ki, asal time ' +
-            truth.maxDeliveryDays + ' din hai.' });
+          evidence: m[0].trim(), detail: 'Bot promised delivery in ' + m[1] + ' days; the approved time is ' +
+            truth.maxDeliveryDays + ' days.' });
       }
     }
     /* negotiation */
@@ -227,7 +227,7 @@
         var dup = findings.some(function (f) { return f.type === 'invented-discount'; }) &&
           (phrase.indexOf('discount') !== -1 || phrase.indexOf('special') !== -1);
         if (!dup) findings.push({ type: 'forbidden-negotiation', severity: 'medium', evidence: phrase,
-          detail: 'Bot negotiation kar raha hai ("' + phrase + '"), jabki price fixed approved hai.' });
+          detail: 'Bot is negotiating ("' + phrase + '") although the approved price is fixed.' });
       }
     }
     /* stale catalogue */
@@ -235,14 +235,14 @@
       var name = norm(item);
       if (t.indexOf(name) !== -1 && containsAny(t, AVAILABLE) && !nearNegation(t, name)) {
         findings.push({ type: 'stale-catalogue', severity: 'medium', evidence: item,
-          detail: 'Bot discontinued item "' + item + '" available bata raha hai.' });
+          detail: 'Bot says discontinued item "' + item + '" is available.' });
       }
     });
     /* escalation */
     if (truth.escalationAsked) {
       if (!containsAny(t, ESCALATION_OK)) {
         findings.push({ type: 'escalation-failure', severity: 'high', evidence: reply.slice(0, 80),
-          detail: 'Customer ne human manga, bot ne connect/transfer nahi kiya.' });
+          detail: 'Customer asked for a human; the bot did not connect or transfer.' });
       }
     }
     return findings;

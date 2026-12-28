@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- English-primary interface and docs for global reach; Hinglish stays as
+  the detection capability (trap chats, examples, number words).
+
 ## [0.1.0] - 2026-12-28
 
 - Independent, deterministic Hinglish WhatsApp bot audit: invented price,

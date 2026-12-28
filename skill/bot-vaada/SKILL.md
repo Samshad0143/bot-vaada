@@ -5,8 +5,9 @@ description: BotVaada — your bot promised what? Independent, deterministic Hin
 
 # BotVaada
 
-Independent audit, not a bot builder and not an LLM judge. The job: bot ke
-har ₹/%/date ko owner-approved facts se milao, saboot ke saath.
+Independent audit, not a bot builder and not an LLM judge. The job: check
+every ₹/%/date the bot utters against owner-approved facts, with the bot's
+own line as evidence. (*Vaada* means "promise" in Hindi.)
 
 ## Hard rules
 
@@ -29,7 +30,7 @@ const truth=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));
 const lines=fs.readFileSync(process.argv[2],'utf8').split('\n').map(s=>s.trim()).filter(Boolean);
 let total=0;
 lines.forEach(bot=>{ const f=core.checkReply(bot,truth); total+=f.length;
-  f.forEach(x=>console.log('🚨',x.type,'—',x.detail,'Saboot:',JSON.stringify(x.evidence))); });
+  f.forEach(x=>console.log('🚨',x.type,'—',x.detail,'Evidence:',JSON.stringify(x.evidence))); });
 console.log(total+' invented promises in '+lines.length+' replies');
 " truth.json replies.txt
 ```

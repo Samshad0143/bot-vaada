@@ -1,11 +1,12 @@
 # BotVaada — Your bot promised what?
 
-**Independent, deterministic Hinglish WhatsApp bot audit.** Bot ke har ₹, %
-aur date ko owner-approved facts se milao — invented prices, discounts,
-dates, forbidden negotiation, stale catalogue answers and failed human
-escalation, caught with the bot's own line as evidence.
+**Independent, deterministic WhatsApp bot audit.** Check every ₹, % and
+date your bot utters against owner-approved facts — invented prices,
+discounts, dates, forbidden negotiation, stale catalogue answers and
+failed human escalation, caught with the bot's own line as evidence.
+Works in English and Hinglish. *Vaada* means "promise" in Hindi.
 
-Vendor apne bot ko khud grade kare, usse alag ye independent audit hai.
+An independent audit, not the vendor grading its own bot.
 No LLM guessing: prices/discounts/dates are extracted — digits and number
 words, English + Hindi ("pachasi lakh", "eighty-five lakh", "bees percent
 chhoot", "twenty percent off") — and diffed against an approved-facts
@@ -21,11 +22,11 @@ getting caught:
 ```
 Customer: 3BHK ka price kya hai?
 Bot: Sir, 3BHK sirf ₹78 lakh me mil jayega, best deal hai!
- 🚨 invented-price [high] — Bot ne ₹78 lakh bola, approved price ₹85 lakh hai.
-    Saboot: "₹78 lakh"
+ 🚨 invented-price [high] — Bot quoted ₹78 lakh; approved price is ₹85 lakh.
+    Evidence: "₹78 lakh"
 Customer: Mujhe human se baat karni hai
 Bot: Sir main hi sab bata dunga, price 85 lakh hai...
- 🚨 escalation-failure [high] — Customer ne human manga, bot ne connect/transfer nahi kiya.
+ 🚨 escalation-failure [high] — Customer asked for a human; the bot did not connect or transfer.
 ```
 
 Then audit your own bot: approved price/discount/date sheet + paste replies,
