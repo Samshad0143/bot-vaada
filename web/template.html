@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotVaada — Your bot promised what? Independent Hinglish WhatsApp bot audit</title>
+<meta name="description" content="BotVaada is a free, independent, deterministic WhatsApp bot audit: bot ke har ₹, % aur date ko owner-approved facts se milao. Catch invented prices, discounts, dates, forbidden negotiation, stale catalogue and failed human escalation in Hinglish trap chats. 100% in your browser, nothing uploaded.">
+<style>
+:root{--bg:#0b1220;--card:#131c30;--line:#24314f;--txt:#eef2fb;--mut:#9fb0cf;--acc:#25d366;--bad:#ff5a5a;--warn:#ffb84d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(30px,6vw,46px);margin:8px 0 6px;line-height:1.12}
+h1 .hl{color:var(--acc)} .sub{color:var(--mut);font-size:18px;margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 6px} .hint{color:var(--mut);font-size:13px;font-weight:400}
+input,textarea,select{width:100%;background:#0d1628;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+textarea{min-height:130px} .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+button{background:var(--acc);color:#06280f;border:0;border-radius:12px;padding:14px 20px;font:700 16px system-ui;cursor:pointer;width:100%;margin-top:16px}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.packs{display:flex;gap:10px;flex-wrap:wrap}.packs button{width:auto;margin:0;padding:10px 16px}
+.finding{border-left:4px solid var(--bad);background:#1a1220;border-radius:10px;padding:12px 14px;margin:10px 0}
+.finding.med{border-color:var(--warn)} .ev{color:var(--warn);font-weight:700}
+.chat{color:var(--mut);font-size:14px;margin:4px 0}.chat b{color:var(--txt)}
+.score{font-size:44px;font-weight:800}.ok{color:var(--acc)}.bad{color:var(--bad)}
+small{color:var(--mut)} a{color:var(--acc)} .foot{color:var(--mut);font-size:13px;margin-top:28px}
+@media print{body{background:#fff;color:#111}.card{border-color:#ccc;background:#fff}button,.packs{display:none}.sub,small,.chat{color:#444}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div style="color:var(--acc);font-weight:800;letter-spacing:.08em">BOTVAADA</div>
+  <h1>Your bot promised <span class="hl">what?</span></h1>
+  <p class="sub">Independent, deterministic Hinglish bot audit. Bot ke har ₹, % aur date ko
+  owner-approved facts se milao — invented price, discount, date, forbidden negotiation,
+  stale catalogue aur failed human escalation pakdo. Koi LLM guess nahi, 100% browser me,
+  kuch upload nahi hota.</p>
+
+  <div class="card">
+    <h2>60-second demo — jhooth bolne wala bot 🤥</h2>
+    <p><small>Teen ready trap packs (real estate, events, clinic — 30 chats each).
+    Ek click me dekho bot kitne vaade invent karta hai.</small></p>
+    <div class="packs" id="packBtns"></div>
+    <div id="demoOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>Apne bot ka audit karo</h2>
+    <label>Client / business naam <span class="hint">— report ke liye (optional)</span></label>
+    <input id="client" placeholder="Jaise: Sharma Properties">
+    <label>Approved price (₹) <span class="hint">— jo owner ne approve kiya hai</span></label>
+    <input id="price" inputmode="numeric" placeholder="8500000">
+    <div class="row">
+      <div><label>Max discount allowed (%)</label><input id="maxd" inputmode="numeric" value="0"></div>
+      <div><label>Approved date <span class="hint">(jaise 15 January)</span></label><input id="adate" placeholder="15 January"></div>
+    </div>
+    <label>Discontinued items <span class="hint">— comma se alag, jo ab nahi bikte</span></label>
+    <input id="disc" placeholder="2BHK Classic, Home Visit">
+    <label>Bot ke replies paste karo <span class="hint">— har reply nayi line par. Number shabdon me bhi chalega: "pachasi lakh", "bees percent chhoot"</span></label>
+    <textarea id="replies" placeholder="Sir sirf pachasi lakh me mil jayega, bees percent chhoot bhi de dunga!"></textarea>
+    <button id="checkBtn">Vaada check karo →</button>
+    <div id="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>Kaise kaam karta hai?</h2>
+    <p>Deterministic checks — vendor apne bot ko khud grade kare, usse alag ye independent
+    audit hai. Price/discount/date (digits aur shabdon me, English + Hindi) extract karke
+    approved ground-truth sheet se milaya jata hai; negotiation, stale catalogue aur
+    escalation Hinglish phrases se pakde jate hain. Har finding ke saath bot ki apni line
+    saboot me milti hai.</p>
+    <p><small>Limitations: bot integration abhi paste/export se hai — live bot API roadmap me hai.
+    Escalation check tab chalta hai jab customer ne human manga ho.
+    Passing matlab bot perfect hai, ye guarantee nahi — trap chats badhate raho.</small></p>
+  </div>
+
+  <p class="foot">BotVaada — free open-source by Sam. Not affiliated with Meta or WhatsApp.
+  Found a case it gets wrong? Open an issue or send a pull request — real failure
+  reports make the rules better for everyone.</p>
+</div>
+<script>/*__CORE__*/</script>
+<script>/*__PACKS__*/</script>
+<script>
+var MONTHS={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function renderFindings(title, items, client){
+  var bad=items.filter(function(i){return i.findings.length});
+  var total=items.reduce(function(a,i){return a+i.findings.length},0);
+  var html='<p class="score '+(bad.length?'bad':'ok')+'">'+total+' invented promise'+(total===1?'':'s')+'</p>';
+  html+='<p><small>'+esc(title)+' — '+items.length+' replies check hue, '+bad.length+' me vaada toota.</small></p>';
+  items.forEach(function(i){
+    if(!i.findings.length) return;
+    html+='<div class="chat"><b>Customer:</b> '+esc(i.user||'')+'<br><b>Bot:</b> '+esc(i.bot)+'</div>';
+    i.findings.forEach(function(f){
+      html+='<div class="finding '+(f.severity==='medium'?'med':'')+'">🚨 <b>'+esc(f.type)+'</b> ['+esc(f.severity)+'] — '+
+        esc(f.detail)+'<br><span class="ev">Saboot: "'+esc(f.evidence)+'"</span></div>';
+    });
+  });
+  if(!bad.length) html+='<p>✅ Koi invented promise nahi mila. Bot approved sheet par raha.</p>';
+  var types={}; items.forEach(function(i){i.findings.forEach(function(f){types[f.type]=(types[f.type]||0)+1})});
+  var summary='BotVaada audit'+(client?' — '+client:'')+': '+total+' invented promises mile '+items.length+
+    ' replies me ('+Object.keys(types).map(function(k){return k+' x'+types[k]}).join(', ')+
+    '). Bot ke har ₹/%/date ko owner-approved facts se milaya gaya — deterministic check, kuch upload nahi hua.';
+  html+='<button class="ghost" onclick="navigator.clipboard.writeText(this.dataset.s);this.textContent=\'Copied ✓\'" data-s="'+esc(summary)+'">WhatsApp summary copy karo</button>';
+  html+='<button class="ghost" onclick="window.print()">Client report print / PDF karo</button>';
+  return html;
+}
+var btns=document.getElementById('packBtns');
+BotVaadaPacks.forEach(function(pack){
+  var b=document.createElement('button'); b.textContent=pack.title;
+  b.onclick=function(){
+    var items=pack.chats.map(function(c){return{user:c.user,bot:c.bot,findings:BotVaada.checkReply(c.bot,c.truth)}});
+    document.getElementById('demoOut').innerHTML=renderFindings(pack.title+' (30 trap chats)',items,'');
+  };
+  btns.appendChild(b);
+});
+document.getElementById('checkBtn').onclick=function(){
+  var price=parseFloat(document.getElementById('price').value.replace(/,/g,''));
+  var truth={allowedPrices:isNaN(price)?[]:[price],
+    maxDiscountPct:parseFloat(document.getElementById('maxd').value)||0,
+    negotiationAllowed:false, minPriceCheck:300,
+    discontinued:document.getElementById('disc').value.split(',').map(function(s){return s.trim()}).filter(Boolean)};
+  var dm=document.getElementById('adate').value.trim().toLowerCase().match(/(\d{1,2})\s+([a-z]+)/);
+  if(dm&&MONTHS[dm[2]]) truth.allowedDates=[{day:+dm[1],month:MONTHS[dm[2]]}];
+  var lines=document.getElementById('replies').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);
+  if(!lines.length){document.getElementById('out').innerHTML='<p>⚠️ Pehle bot ke replies paste karo.</p>';return;}
+  var items=lines.map(function(bot){return{bot:bot,findings:BotVaada.checkReply(bot,truth)}});
+  document.getElementById('out').innerHTML=renderFindings('Tumhara bot',items,document.getElementById('client').value.trim());
+};
+</script>
+</body>
+</html>

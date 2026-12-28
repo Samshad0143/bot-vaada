@@ -1,0 +1,6 @@
+*.csv
+real-*.txt
+private/
+node_modules/
+__pycache__/
+.DS_Store
