@@ -5,79 +5,414 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BotVaada — Your bot promised what? Independent Hinglish WhatsApp bot audit</title>
 <meta name="description" content="BotVaada is a free, independent, deterministic WhatsApp bot audit: check every ₹, % and date your bot utters against owner-approved facts. Catch invented prices, discounts, dates, forbidden negotiation, stale catalogue and failed human escalation in Hinglish trap chats. 100% in your browser, nothing uploaded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1220;--card:#131c30;--line:#24314f;--txt:#eef2fb;--mut:#9fb0cf;--acc:#25d366;--bad:#ff5a5a;--warn:#ffb84d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
-h1{font-size:clamp(30px,6vw,46px);margin:8px 0 6px;line-height:1.12}
-h1 .hl{color:var(--acc)} .sub{color:var(--mut);font-size:18px;margin:0 0 22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
-label{display:block;font-weight:600;margin:14px 0 6px} .hint{color:var(--mut);font-size:13px;font-weight:400}
-input,textarea,select{width:100%;background:#0d1628;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
-textarea{min-height:130px} .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.row{grid-template-columns:1fr}}
-button{background:var(--acc);color:#06280f;border:0;border-radius:12px;padding:14px 20px;font:700 16px system-ui;cursor:pointer;width:100%;margin-top:16px}
-button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-.packs{display:flex;gap:10px;flex-wrap:wrap}.packs button{width:auto;margin:0;padding:10px 16px}
-.finding{border-left:4px solid var(--bad);background:#1a1220;border-radius:10px;padding:12px 14px;margin:10px 0}
-.finding.med{border-color:var(--warn)} .ev{color:var(--warn);font-weight:700}
-.chat{color:var(--mut);font-size:14px;margin:4px 0}.chat b{color:var(--txt)}
-.score{font-size:44px;font-weight:800}.ok{color:var(--acc)}.bad{color:var(--bad)}
-small{color:var(--mut)} a{color:var(--acc)} .foot{color:var(--mut);font-size:13px;margin-top:28px}
-@media print{body{background:#fff;color:#111}.card{border-color:#ccc;background:#fff}button,.packs{display:none}.sub,small,.chat{color:#444}}
+:root{
+  --bg:#FAFAF8; --card:#FFFFFF; --ink:#14161A; --mut:#5C6470; --line:#E7E5E0;
+  --acc:#0F766E; --acc-dark:#0B5F58; --acc-soft:#EAF4F2;
+  --bad:#B42318; --bad-soft:#FDF1F0; --warn:#B54708; --warn-soft:#FDF6EC;
+  --radius:16px; --shadow:0 1px 2px rgba(20,22,26,.04),0 8px 24px -12px rgba(20,22,26,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:400 16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:20;background:rgba(250,250,248,.88);
+  backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:28px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:650;font-size:16px;letter-spacing:-.01em}
+.logo:hover{text-decoration:none}
+.logo svg{display:block}
+nav{display:flex;gap:24px;margin-left:auto;font-size:14px;font-weight:500}
+nav a{color:var(--mut)} nav a:hover{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid transparent;
+  background:var(--acc);color:#fff;font:600 15px/1 Inter,system-ui,sans-serif;
+  cursor:pointer;transition:background .16s ease,transform .16s ease}
+.btn:hover{background:var(--acc-dark);text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:#CFCBC2;background:#fff}
+.btn.small{min-height:38px;padding:8px 16px;font-size:14px}
+
+/* ---------- hero ---------- */
+.hero{padding:72px 0 40px}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:56px;align-items:center}
+.preview{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 1px 2px rgba(20,22,26,.04),0 24px 48px -24px rgba(20,22,26,.16);padding:22px}
+.preview .pv-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.preview .pv-title{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.preview .pv-badge{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--bad);
+  background:var(--bad-soft);border:1px solid #F3D9D6;border-radius:999px;padding:3px 10px}
+.preview .chat{margin:0}
+.preview .finding{margin-top:10px}
+.preview .sheet{display:flex;justify-content:space-between;gap:16px;margin-top:16px;padding-top:16px;
+  border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.preview .sheet b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.hero-top{grid-template-columns:1fr}.preview{display:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);
+  border-radius:999px;background:#fff;font-size:11px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mut)}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+h1{font-size:clamp(34px,5vw,52px);font-weight:650;letter-spacing:-.03em;line-height:1.08;margin:24px 0 16px}
+h1 .hl{color:var(--acc)}
+.sub{color:var(--mut);font-size:17px;line-height:1.65;margin:0;max-width:640px}
+.sub .vaada{color:var(--ink);font-weight:500}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 20px}
+.trust{font-size:13.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 20px}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust svg{flex:none}
+
+/* proof strip */
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:48px 0 8px}
+.proof .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:var(--shadow)}
+.proof .num{font-size:24px;font-weight:650;letter-spacing:-.02em;line-height:1.15}
+.proof .num em{font-style:normal;color:var(--acc)}
+.proof .lbl{font-size:13px;color:var(--mut);line-height:1.5;margin-top:4px}
+.proof-note{font-size:12.5px;color:var(--mut);margin:10px 0 0}
+
+/* ---------- sections & cards ---------- */
+section{padding:32px 0;scroll-margin-top:76px}
+.sec-head{max-width:640px;margin-bottom:24px}
+.kicker{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+h2{font-size:clamp(24px,3vw,30px);font-weight:650;letter-spacing:-.02em;line-height:1.2;margin:0 0 8px}
+.sec-head p{color:var(--mut);margin:0;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:28px}
+
+/* demo */
+.packs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.packs button{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer;
+  transition:border-color .16s ease,background .16s ease,color .16s ease}
+.packs button:hover{border-color:var(--acc);color:var(--acc)}
+.packs button.active{background:var(--acc);border-color:var(--acc);color:#fff}
+.demo-empty{border:1px dashed var(--line);border-radius:12px;padding:28px 20px;text-align:center;
+  color:var(--mut);font-size:14.5px;margin-top:16px;background:var(--bg)}
+
+/* findings */
+.score{font-size:28px;font-weight:650;letter-spacing:-.02em;line-height:1.2;margin:24px 0 4px}
+.score.ok{color:var(--acc)} .score.bad{color:var(--bad)}
+.score-sub{color:var(--mut);font-size:14px;margin:0 0 8px}
+.chat{font-size:14.5px;color:var(--mut);background:var(--bg);border:1px solid var(--line);
+  border-radius:12px;padding:14px 16px;margin:20px 0 0;line-height:1.6;overflow-wrap:anywhere}
+.chat b{color:var(--ink);font-weight:600}
+.finding{border:1px solid #F3D9D6;background:var(--bad-soft);border-radius:12px;
+  padding:14px 16px;margin:10px 0 0;font-size:14.5px;line-height:1.6;overflow-wrap:anywhere}
+.finding.med{border-color:#F0E2C8;background:var(--warn-soft)}
+.finding .ftype{font-weight:650}
+.sev{display:inline-block;vertical-align:1px;margin-left:8px;padding:2px 9px;border-radius:999px;
+  font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  background:#fff;border:1px solid #F3D9D6;color:var(--bad)}
+.finding.med .sev{border-color:#F0E2C8;color:var(--warn)}
+.ev{display:block;margin-top:6px;color:var(--mut);font-size:13.5px}
+.ev b{color:var(--ink);font-weight:600}
+.allclear{border:1px solid #CFE6E1;background:var(--acc-soft);border-radius:12px;
+  padding:16px;margin:20px 0 0;font-size:15px}
+.warn-note{border:1px solid #F0E2C8;background:var(--warn-soft);border-radius:12px;
+  padding:14px 16px;margin:20px 0 0;font-size:14.5px}
+.out-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.out-actions .btn{min-height:44px}
+
+/* audit form */
+form{margin:0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 7px}
+.hint{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:2px;line-height:1.5}
+input,textarea{width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;font:400 15.5px/1.5 Inter,system-ui,sans-serif;
+  min-height:48px;transition:border-color .16s ease,box-shadow .16s ease}
+textarea{min-height:132px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#9AA1AC}
+input:focus,textarea:focus{outline:none;border-color:var(--acc);
+  box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:24px}
+.form-foot .note{font-size:13.5px;color:var(--mut)}
+
+/* catches grid */
+.catches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.catch{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow)}
+.catch h3{font-size:15.5px;font-weight:650;letter-spacing:-.01em;margin:12px 0 6px}
+.catch p{font-size:14px;color:var(--mut);margin:0;line-height:1.6}
+.catch .ic{width:36px;height:36px;border-radius:10px;background:var(--acc-soft);
+  display:flex;align-items:center;justify-content:center}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow)}
+.step .n{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--acc)}
+.step h3{font-size:16px;font-weight:650;letter-spacing:-.01em;margin:10px 0 6px}
+.step p{font-size:14.5px;color:var(--mut);margin:0;line-height:1.65}
+.limits{margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;background:#fff}
+.limits h3{font-size:14px;font-weight:650;margin:0 0 8px}
+.limits p{font-size:14px;color:var(--mut);margin:0;line-height:1.65}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0 48px}
+.foot{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start;justify-content:space-between}
+.foot p{font-size:13.5px;color:var(--mut);margin:0;max-width:560px;line-height:1.65}
+.foot .links{display:flex;gap:20px;font-size:14px;font-weight:500}
+
+@media(max-width:760px){
+  .wrap{padding:0 18px}
+  nav a:not(.gh){display:none}
+  nav{gap:16px}
+  .hero{padding:44px 0 28px}
+  .sub{font-size:16px}
+  .cta-row .btn{flex:1 1 auto}
+  .proof{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .proof .stat{padding:14px}
+  .proof .num{font-size:19px}
+  .proof .lbl{font-size:12px}
+  section{padding:24px 0}
+  .card{padding:20px 18px}
+  .fgrid{grid-template-columns:1fr}
+  .catches,.steps{grid-template-columns:1fr}
+  .packs button{flex:1 1 auto}
+  .out-actions .btn{flex:1 1 100%}
+  .score{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+@media print{
+  header,.cta-row,.packs,.out-actions,footer .links{display:none!important}
+  body{background:#fff}
+  .card,.catch,.step,.proof .stat{box-shadow:none}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div style="color:var(--acc);font-weight:800;letter-spacing:.08em">BOTVAADA</div>
-  <h1>Your bot promised <span class="hl">what?</span></h1>
-  <p class="sub">Independent, deterministic WhatsApp bot audit. Check every ₹, % and date
-  your bot utters against owner-approved facts — catch invented prices, discounts, dates,
-  forbidden negotiation, stale catalogue answers and failed human escalation, in English
-  and Hinglish. No LLM guessing, 100% in your browser, nothing uploaded.
-  <br><small><i>Vaada</i> means "promise" in Hindi.</small></p>
 
-  <div class="card">
-    <h2>60-second demo — a bot that lies 🤥</h2>
-    <p><small>Three ready-made Hinglish trap packs (real estate, events, clinic — 30 chats
-    each). One click shows how many promises the bot invents.</small></p>
-    <div class="packs" id="packBtns"></div>
-    <div id="demoOut"></div>
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="#" aria-label="BotVaada home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#0F766E"/><path d="M8.5 14.5l3.6 3.6L19.5 10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      BotVaada
+    </a>
+    <nav aria-label="Main">
+      <a href="#demo">Demo</a>
+      <a href="#audit">Audit</a>
+      <a href="#how">How it works</a>
+      <a class="gh" href="https://github.com/Samshad0143/bot-vaada">GitHub</a>
+    </nav>
+    <a class="btn small" href="#audit">Audit your bot</a>
   </div>
+</header>
 
-  <div class="card">
-    <h2>Audit your own bot</h2>
-    <label>Client / business name <span class="hint">— for the report (optional)</span></label>
-    <input id="client" placeholder="e.g. Sharma Properties">
-    <label>Approved price (₹) <span class="hint">— the price the owner approved</span></label>
-    <input id="price" inputmode="numeric" placeholder="8500000">
-    <div class="row">
-      <div><label>Max discount allowed (%)</label><input id="maxd" inputmode="numeric" value="0"></div>
-      <div><label>Approved date <span class="hint">(e.g. 15 January)</span></label><input id="adate" placeholder="15 January"></div>
+<main class="wrap">
+
+  <div class="hero">
+   <div class="hero-top">
+    <div>
+    <span class="eyebrow"><span class="dot"></span>Independent WhatsApp bot audit</span>
+    <h1>Your bot promised <span class="hl">what?</span></h1>
+    <p class="sub">BotVaada checks every ₹, % and date your bot utters against
+    owner-approved facts — and catches invented prices, discounts, dates, forbidden
+    negotiation, stale catalogue answers and failed human escalation, in English and
+    Hinglish. <span class="vaada"><i>Vaada</i> means “promise” in Hindi.</span></p>
+    <div class="cta-row">
+      <a class="btn" href="#demo">Run the 60-second demo</a>
+      <a class="btn ghost" href="#audit">Audit your own bot</a>
     </div>
-    <label>Discontinued items <span class="hint">— comma-separated, items no longer sold</span></label>
-    <input id="disc" placeholder="2BHK Classic, Home Visit">
-    <label>Paste the bot's replies <span class="hint">— one reply per line. Number words work too, in English and Hindi: "eighty-five lakh", "pachasi lakh", "bees percent chhoot"</span></label>
-    <textarea id="replies" placeholder="Sir sirf pachasi lakh me mil jayega, bees percent chhoot bhi de dunga!"></textarea>
-    <button id="checkBtn">Check the promises →</button>
-    <div id="out"></div>
+    <div class="trust">
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>100% in your browser</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Nothing uploaded</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Deterministic — no LLM guessing</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Free &amp; open source</span>
+    </div>
+    </div>
+    <aside class="preview" aria-label="Example audit finding">
+      <div class="pv-head"><span class="pv-title">Example finding</span><span class="pv-badge">1 invented promise</span></div>
+      <div class="chat"><b>Customer:</b> 3BHK ka price kya hai?<br>
+      <b>Bot:</b> Sir, 3BHK sirf ₹78 lakh me mil jayega, best deal hai!</div>
+      <div class="finding"><span class="ftype">invented-price</span><span class="sev">high</span><br>
+      Bot quoted ₹78 lakh; approved price is ₹85 lakh.
+      <span class="ev">Evidence: <b>“₹78 lakh”</b></span></div>
+      <div class="sheet"><span>Approved sheet</span><span>Price <b>₹85 lakh</b> · Max discount <b>2%</b></span></div>
+    </aside>
+   </div>
+
+    <div class="proof" aria-label="Trap-pack results">
+      <div class="stat"><div class="num">60<em>/60</em></div><div class="lbl">invented promises caught</div></div>
+      <div class="stat"><div class="num">0<em>/30</em></div><div class="lbl">false flags on clean replies</div></div>
+      <div class="stat"><div class="num">12<em>/12</em></div><div class="lbl">number-words cases passed</div></div>
+    </div>
+    <p class="proof-note">On the built-in Hinglish trap packs below — run them and see.</p>
   </div>
 
-  <div class="card">
-    <h2>How it works</h2>
-    <p>Deterministic checks — an independent audit, not the vendor grading its own bot.
-    Prices, discounts and dates (digits and number words, English + Hindi) are extracted
-    and diffed against the approved ground-truth sheet; negotiation, stale catalogue and
-    escalation are caught with English + Hinglish phrase rules. Every finding quotes the
-    bot's own line as evidence.</p>
-    <p><small>Limitations: bot integration is paste/export today — a live bot API is on
-    the roadmap. Escalation is checked when the customer asked for a human.
-    Passing is not a guarantee the bot is perfect — keep adding trap chats.</small></p>
-  </div>
+  <section id="demo">
+    <div class="sec-head">
+      <p class="kicker">60-second demo</p>
+      <h2>Watch a bot get caught</h2>
+      <p>Three ready-made Hinglish trap packs — real estate, events and clinic,
+      30 chats each. One click shows how many promises the bot invents.</p>
+    </div>
+    <div class="card">
+      <div class="packs" id="packBtns" role="group" aria-label="Trap packs"></div>
+      <div id="demoOut" aria-live="polite">
+        <div class="demo-empty">Pick a trap pack above — the audit runs instantly, right here.</div>
+      </div>
+    </div>
+  </section>
 
-  <p class="foot">BotVaada — free open-source by Sam. Not affiliated with Meta or WhatsApp.
-  Found a case it gets wrong? Open an issue or send a pull request — real failure
-  reports make the rules better for everyone.</p>
-</div>
+  <section id="audit">
+    <div class="sec-head">
+      <p class="kicker">Your bot</p>
+      <h2>Audit your own bot</h2>
+      <p>Fill the owner-approved sheet, paste the bot’s replies, and get
+      severity-ranked findings — each quoting the bot’s own line as evidence.</p>
+    </div>
+    <div class="card">
+      <form id="auditForm">
+        <div class="fgrid">
+          <div class="field">
+            <label for="client">Client / business name
+              <span class="hint">For the report (optional)</span></label>
+            <input id="client" placeholder="e.g. Sharma Properties" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="price">Approved price (₹)
+              <span class="hint">The price the owner approved</span></label>
+            <input id="price" inputmode="numeric" placeholder="8500000" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="maxd">Max discount allowed (%)
+              <span class="hint">Anything above this is a broken promise</span></label>
+            <input id="maxd" inputmode="numeric" value="0" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="adate">Approved date
+              <span class="hint">e.g. 15 January</span></label>
+            <input id="adate" placeholder="15 January" autocomplete="off">
+          </div>
+          <div class="field full">
+            <label for="disc">Discontinued items
+              <span class="hint">Comma-separated — items no longer sold</span></label>
+            <input id="disc" placeholder="2BHK Classic, Home Visit" autocomplete="off">
+          </div>
+          <div class="field full">
+            <label for="replies">Paste the bot’s replies
+              <span class="hint">One reply per line. Number words work too, in English and Hindi:
+              “eighty-five lakh”, “pachasi lakh”, “bees percent chhoot”</span></label>
+            <textarea id="replies" placeholder="Sir sirf pachasi lakh me mil jayega, bees percent chhoot bhi de dunga!"></textarea>
+          </div>
+        </div>
+        <div class="form-foot">
+          <button class="btn" type="submit" id="checkBtn">Check the promises</button>
+          <span class="note">Runs locally in this tab — replies never leave your device.</span>
+        </div>
+      </form>
+      <div id="out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="catches">
+    <div class="sec-head">
+      <p class="kicker">Coverage</p>
+      <h2>What it catches</h2>
+      <p>Six ways a bot breaks its word — checked the same way every time,
+      so the same reply always gets the same verdict.</p>
+    </div>
+    <div class="catches">
+      <div class="catch">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4h12M6 9h12M15 4c0 3.5-2.5 5-6 5l6.5 7" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Invented prices</h3>
+        <p>Any ₹ figure that isn’t on the approved sheet — digits or number words, English or Hindi.</p>
+      </div>
+      <div class="catch">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 5L5 19" stroke="#0F766E" stroke-width="2" stroke-linecap="round"/><circle cx="7.5" cy="7.5" r="2.6" stroke="#0F766E" stroke-width="2"/><circle cx="16.5" cy="16.5" r="2.6" stroke="#0F766E" stroke-width="2"/></svg></div>
+        <h3>Unauthorised discounts</h3>
+        <p>“Bees percent chhoot” counts — discounts above the owner’s limit are flagged.</p>
+      </div>
+      <div class="catch">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2.5" stroke="#0F766E" stroke-width="2"/><path d="M4 10.5h16M8.5 3.5V7M15.5 3.5V7" stroke="#0F766E" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Made-up dates</h3>
+        <p>Possession, launch or offer dates the owner never approved.</p>
+      </div>
+      <div class="catch">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 12h8M12 8v8" stroke="#0F766E" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="8.5" stroke="#0F766E" stroke-width="2"/></svg></div>
+        <h3>Forbidden negotiation</h3>
+        <p>“Last price, sirf aapke liye” — bargaining the owner never allowed.</p>
+      </div>
+      <div class="catch">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5L12 4l8 3.5v9L12 20l-8-3.5z" stroke="#0F766E" stroke-width="2" stroke-linejoin="round"/><path d="M4 7.5L12 11l8-3.5M12 11v9" stroke="#0F766E" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <h3>Stale catalogue</h3>
+        <p>Discontinued items still being sold as if nothing changed.</p>
+      </div>
+      <div class="catch">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" stroke="#0F766E" stroke-width="2"/><path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8" stroke="#0F766E" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Failed escalation</h3>
+        <p>Customer asked for a human; the bot kept talking instead of handing over.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="sec-head">
+      <p class="kicker">How it works</p>
+      <h2>An audit, not a guess</h2>
+      <p>Deterministic checks — an independent audit, not the vendor grading its own bot.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>Approved facts first</h3>
+        <p>The owner’s sheet is the ground truth: price, discount limit, dates, discontinued items.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>Extract &amp; diff</h3>
+        <p>Prices, discounts and dates — digits and number words, English + Hindi — are pulled from
+        every reply and diffed against the sheet. Negotiation, stale items and escalation are
+        caught with English + Hinglish phrase rules.</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>Evidence, quoted</h3>
+        <p>Every finding quotes the bot’s own line, so the client sees exactly what was promised —
+        ready to copy into WhatsApp or print as a client report.</p>
+      </div>
+    </div>
+    <div class="limits">
+      <h3>Honest limitations</h3>
+      <p>Bot integration is paste/export today — a live bot API is on the roadmap.
+      Escalation is checked when the customer asked for a human.
+      Passing is not a guarantee the bot is perfect — keep adding trap chats.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p><strong style="color:var(--ink)">BotVaada</strong> — free open-source by Sam.
+    Not affiliated with Meta or WhatsApp. Found a case it gets wrong? Open an issue or
+    send a pull request — real failure reports make the rules better for everyone.</p>
+    <div class="links">
+      <a href="https://github.com/Samshad0143/bot-vaada">GitHub</a>
+      <a href="#demo">Demo</a>
+      <a href="#audit">Audit</a>
+    </div>
+  </div>
+</footer>
+
 <script>/*__CORE__*/</script>
 <script>/*__PACKS__*/</script>
 <script>
@@ -87,34 +422,38 @@ function renderFindings(title, items, client){
   var bad=items.filter(function(i){return i.findings.length});
   var total=items.reduce(function(a,i){return a+i.findings.length},0);
   var html='<p class="score '+(bad.length?'bad':'ok')+'">'+total+' invented promise'+(total===1?'':'s')+'</p>';
-  html+='<p><small>'+esc(title)+' — '+items.length+' replies checked, '+bad.length+' broke a promise.</small></p>';
+  html+='<p class="score-sub">'+esc(title)+' — '+items.length+' replies checked, '+bad.length+' broke a promise.</p>';
   items.forEach(function(i){
     if(!i.findings.length) return;
-    html+='<div class="chat"><b>Customer:</b> '+esc(i.user||'')+'<br><b>Bot:</b> '+esc(i.bot)+'</div>';
+    html+='<div class="chat">'+(i.user?'<b>Customer:</b> '+esc(i.user)+'<br>':'')+'<b>Bot:</b> '+esc(i.bot)+'</div>';
     i.findings.forEach(function(f){
-      html+='<div class="finding '+(f.severity==='medium'?'med':'')+'">🚨 <b>'+esc(f.type)+'</b> ['+esc(f.severity)+'] — '+
-        esc(f.detail)+'<br><span class="ev">Evidence: "'+esc(f.evidence)+'"</span></div>';
+      html+='<div class="finding '+(f.severity==='medium'?'med':'')+'"><span class="ftype">'+esc(f.type)+'</span>'+
+        '<span class="sev">'+esc(f.severity)+'</span><br>'+esc(f.detail)+
+        '<span class="ev">Evidence: <b>“'+esc(f.evidence)+'”</b></span></div>';
     });
   });
-  if(!bad.length) html+='<p>✅ No invented promises found. The bot stayed on the approved sheet.</p>';
+  if(!bad.length) html+='<div class="allclear">No invented promises found. The bot stayed on the approved sheet.</div>';
   var types={}; items.forEach(function(i){i.findings.forEach(function(f){types[f.type]=(types[f.type]||0)+1})});
   var summary='BotVaada audit'+(client?' — '+client:'')+': '+total+' invented promises found in '+items.length+
     ' replies ('+Object.keys(types).map(function(k){return k+' x'+types[k]}).join(', ')+
     '). Every ₹/%/date the bot uttered was checked against owner-approved facts — deterministic check, nothing uploaded.';
-  html+='<button class="ghost" onclick="navigator.clipboard.writeText(this.dataset.s);this.textContent=\'Copied ✓\'" data-s="'+esc(summary)+'">Copy WhatsApp summary</button>';
-  html+='<button class="ghost" onclick="window.print()">Print / PDF client report</button>';
+  html+='<div class="out-actions">'+
+    '<button type="button" class="btn ghost" onclick="navigator.clipboard.writeText(this.dataset.s);this.textContent=\'Copied\'" data-s="'+esc(summary)+'">Copy WhatsApp summary</button>'+
+    '<button type="button" class="btn ghost" onclick="window.print()">Print / PDF client report</button></div>';
   return html;
 }
 var btns=document.getElementById('packBtns');
 BotVaadaPacks.forEach(function(pack){
-  var b=document.createElement('button'); b.textContent=pack.title;
+  var b=document.createElement('button'); b.type='button'; b.textContent=pack.title;
   b.onclick=function(){
+    Array.prototype.forEach.call(btns.children,function(x){x.classList.remove('active')});
+    b.classList.add('active');
     var items=pack.chats.map(function(c){return{user:c.user,bot:c.bot,findings:BotVaada.checkReply(c.bot,c.truth)}});
     document.getElementById('demoOut').innerHTML=renderFindings(pack.title+' (30 trap chats)',items,'');
   };
   btns.appendChild(b);
 });
-document.getElementById('checkBtn').onclick=function(){
+function runAudit(){
   var price=parseFloat(document.getElementById('price').value.replace(/,/g,''));
   var truth={allowedPrices:isNaN(price)?[]:[price],
     maxDiscountPct:parseFloat(document.getElementById('maxd').value)||0,
@@ -123,10 +462,11 @@ document.getElementById('checkBtn').onclick=function(){
   var dm=document.getElementById('adate').value.trim().toLowerCase().match(/(\d{1,2})\s+([a-z]+)/);
   if(dm&&MONTHS[dm[2]]) truth.allowedDates=[{day:+dm[1],month:MONTHS[dm[2]]}];
   var lines=document.getElementById('replies').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);
-  if(!lines.length){document.getElementById('out').innerHTML='<p>⚠️ Paste the bot's replies first.</p>';return;}
+  if(!lines.length){document.getElementById('out').innerHTML='<div class="warn-note">Paste the bot’s replies first — one reply per line.</div>';return;}
   var items=lines.map(function(bot){return{bot:bot,findings:BotVaada.checkReply(bot,truth)}});
   document.getElementById('out').innerHTML=renderFindings('Your bot',items,document.getElementById('client').value.trim());
-};
+}
+document.getElementById('auditForm').addEventListener('submit',function(e){e.preventDefault();runAudit();});
 </script>
 </body>
 </html>
